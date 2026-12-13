@@ -272,7 +272,7 @@ d.attachments.createIndex({ requestId: 1 });
 d.warehouses.createIndex({ location: "2dsphere" });
 d.stock_items.createIndex({ warehouseId: 1, product: 1 }, { unique: true });
 d.stock_movements.createIndex({ stockItemId: 1, at: -1 });
-d.reservations.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }); // TTL: süresi dolunca otomatik silinir
+d.reservations.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 86400 });
 d.reservations.createIndex({ requestId: 1 });
 d.vehicles.createIndex({ plate: 1 }, { unique: true });
 
