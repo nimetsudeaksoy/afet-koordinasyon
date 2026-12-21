@@ -1,0 +1,11 @@
+{
+  "name": "afet-bildirim",
+  "version": "0.1.0",
+  "description": "Afet Yardım Koordinasyonu - Bildirim servisi (SOAP)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "mongodb": "^6.12.0",
+    "soap": "^1.1.8"
+  }
+}

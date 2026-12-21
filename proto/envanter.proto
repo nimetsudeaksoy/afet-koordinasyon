@@ -1,0 +1,56 @@
+// proto/envanter.proto  -  Envanter servisinin gRPC sözleşmesi (SOA katman 3: Servisler)
+// Hem Python sunucusu (services/envanter/grpc_server.py) hem de Node.js
+// gateway'i (gateway/server.js) bu dosyayı kullanır.
+syntax = "proto3";
+
+package envanter;
+
+service EnvanterService {
+  // Stok kalemlerini listeler (boş alan = filtre yok)
+  rpc StokListele (StokIstegi) returns (StokListesi);
+  // Stoktan geçici ayırma yapar (TTL'li rezervasyon)
+  rpc RezervasyonOlustur (RezervasyonIstegi) returns (RezervasyonYaniti);
+  // Telafi: rezervasyonu geri bırakır (tekrar çağrılması zararsız)
+  rpc RezervasyonBirak (RezervasyonId) returns (RezervasyonDurumu);
+}
+
+message StokIstegi {
+  string warehouse_id = 1;
+  string product = 2;
+  int32 limit = 3;
+}
+
+message StokKalemi {
+  string id = 1;
+  string warehouse_id = 2;
+  string product = 3;
+  int64 quantity = 4;
+  int64 reserved_quantity = 5;
+  int64 available = 6;
+}
+
+message StokListesi {
+  repeated StokKalemi kalemler = 1;
+}
+
+message RezervasyonIstegi {
+  string request_id = 1;
+  string warehouse_id = 2;
+  string product = 3;
+  int32 quantity = 4;
+  int32 ttl_minutes = 5;
+}
+
+message RezervasyonYaniti {
+  string id = 1;
+  string expires_at = 2;
+}
+
+message RezervasyonId {
+  string id = 1;
+}
+
+message RezervasyonDurumu {
+  string id = 1;
+  string status = 2;
+}
