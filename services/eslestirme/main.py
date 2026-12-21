@@ -28,8 +28,8 @@ from pydantic import BaseModel, Field
 from pymongo import MongoClient
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-TALEP_URL = os.getenv("TALEP_URL", "http://localhost:8001")
-ENVANTER_URL = os.getenv("ENVANTER_URL", "http://localhost:8002")
+TALEP_URL = os.getenv("TALEP_URL", "http://127.0.0.1:8001")
+ENVANTER_URL = os.getenv("ENVANTER_URL", "http://127.0.0.1:8002")
 DB_ADI = "afet_koordinasyon"
 
 client = MongoClient(MONGO_URI)
