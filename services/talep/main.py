@@ -1,4 +1,5 @@
 """
+
 services/talep/main.py  -  Talep servisi (Afet Yardım Koordinasyonu)
 
 Çalıştırma (services/talep klasöründe):
@@ -207,3 +208,18 @@ def durum_degistir(talep_id: str, govde: DurumDegistir):
         }
     )
     return {"id": talep_id, "status": yeni}
+
+@app.delete("/requests/{request_id}")
+def talep_sil(request_id: str):
+    try:
+        oid = ObjectId(request_id)
+    except InvalidId:
+        raise HTTPException(status_code=422, detail="Geçersiz id")
+    talep = db.requests.find_one({"_id": oid})
+    if not talep:
+        raise HTTPException(status_code=404, detail="Talep bulunamadı")
+    if talep["status"] not in ("open", "cancelled"):
+        raise HTTPException(status_code=409, detail="Sadece open veya cancelled talepler silinebilir")
+    db.request_status_history.delete_many({"requestId": oid})
+    db.requests.delete_one({"_id": oid})
+    return {"silindi": request_id}
