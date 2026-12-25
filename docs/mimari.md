@@ -6,73 +6,65 @@
 
 flowchart TB
 
-&#x20; subgraph K5\["5. Tüketici Katmanı"]
+subgraph K5\["5. Tüketici Katmanı"]
 
-&#x20;   UI\["Vue 3 ön yüz (5173)"]
+UI\["Vue 3 ön yüz (5173)"]
 
-&#x20; end
+end
 
-&#x20; subgraph K6\["6. Entegrasyon Katmanı"]
+subgraph K6\["6. Entegrasyon Katmanı"]
 
-&#x20;   GW\["Node.js Gateway (3000): REST, gRPC ve SOAP istemcisi"]
+GW\["Node.js Gateway (3000): REST, gRPC ve SOAP istemcisi"]
 
-&#x20;   AFAD\["Hazır API: AFAD deprem servisi"]
+end
 
-&#x20; end
+subgraph K4\["4. İş Süreci Katmanı"]
 
-&#x20; subgraph K4\["4. İş Süreci Katmanı"]
+ES\["Eşleştirme servisi (8003): talep, rezervasyon, atama, onay (saga)"]
 
-&#x20;   ES\["Eşleştirme servisi (8003): talep, rezervasyon, atama, onay (saga)"]
+end
 
-&#x20; end
+subgraph K3\["3. Servis Katmanı"]
 
-&#x20; subgraph K3\["3. Servis Katmanı"]
+TS\["Talep (REST 8001)"]
 
-&#x20;   TS\["Talep (REST 8001)"]
+EN\["Envanter (REST 8002, gRPC 50051)"]
 
-&#x20;   EN\["Envanter (REST 8002, gRPC 50051)"]
+BS\["Bildirim (SOAP 8004)"]
 
-&#x20;   BS\["Bildirim (SOAP 8004)"]
+end
 
-&#x20; end
+subgraph K2\["2. Servis Bileşenleri Katmanı"]
 
-&#x20; subgraph K2\["2. Servis Bileşenleri Katmanı"]
+BL\["Uç işleyicileri, öncelik skoru, rezervasyon mantığı, SOAP işlemleri"]
 
-&#x20;   BL\["FastAPI uç işleyicileri, öncelik skoru, rezervasyon mantığı, SOAP işlemleri"]
+end
 
-&#x20; end
+subgraph K1\["1. Operasyonel Katman"]
 
-&#x20; subgraph K1\["1. Operasyonel Katman"]
+DB\[("MongoDB: 20 koleksiyon")]
 
-&#x20;   DB\[("MongoDB: 20 koleksiyon")]
+end
 
-&#x20; end
+K5 --> K6
 
-&#x20; UI --> GW
+K6 --> K4
 
-&#x20; GW --> AFAD
+K4 --> K3
 
-&#x20; GW --> ES
+K3 --> K2
 
-&#x20; GW --> TS
+K2 --> K1
 
-&#x20; GW --> EN
+AFAD("Hazır API: AFAD deprem servisi")
 
-&#x20; GW --> BS
-
-&#x20; ES --> TS
-
-&#x20; ES --> EN
-
-&#x20; TS --> BL
-
-&#x20; EN --> BL
-
-&#x20; BS --> BL
-
-&#x20; BL --> DB
+K6 --> AFAD
 
 ```
+
+
+
+Gateway, eşleştirme dışındaki işlemler için Talep, Envanter ve Bildirim servislerine de doğrudan erişir.
 
 
 
