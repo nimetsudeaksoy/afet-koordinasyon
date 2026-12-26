@@ -84,3 +84,11 @@ Gereksinimler: MongoDB (27017), Python 3, Node.js.
 
 \- CRUD: talep oluşturma, okuma, durum güncelleme ve `DELETE /requests/{id}`
 
+## Hızlı başlatma (Windows)
+
+MongoDB çalışırken `baslat.bat` dosyasına çift tıklamak, yedi servisin hepsini ayrı pencerelerde başlatır. Önce her klasörde bağımlılıklar kurulmuş olmalıdır (`pip install -r requirements.txt`, `npm install`).
+
+## Örnek veri
+
+`db/veri_uret.js` (5000 talep) ve `db/veri_uret_diger.js` (kullanıcı, gönüllü, depo, stok, araç, görev, bildirim vb.) örnek veri üretir.
+
