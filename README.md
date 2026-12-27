@@ -2,6 +2,15 @@
 
 \# Afet Yardım Koordinasyonu
 
+**Dersler:** Veritabanı Yönetim Sistemleri (MongoDB) ve SOA, ortak dönem projesi
+
+**Hazırlayanlar:**
+
+- Nimet Sude Aksoy (242802017)
+- Berna İşlek (242802009)
+
+**Okul:** Manisa Celal Bayar Üniversitesi, Hasan Ferdi Turgutlu Teknoloji Fakültesi
+
 
 
 Afet bölgelerinden gelen yardım taleplerini toplayan, depolardaki stokla eşleştiren ve gönüllü/araç atamalarını yöneten servis odaklı (SOA) bir platform. Aynı proje hem \*\*Veritabanı\*\* (MongoDB) hem \*\*Servis Odaklı Mimari\*\* dersi için hazırlanmıştır.
@@ -91,4 +100,19 @@ MongoDB çalışırken `baslat.bat` dosyasına çift tıklamak, yedi servisin he
 ## Örnek veri
 
 `db/veri_uret.js` (5000 talep) ve `db/veri_uret_diger.js` (kullanıcı, gönüllü, depo, stok, araç, görev, bildirim vb.) örnek veri üretir.
+
+## Veritabanı (MongoDB) isterleri ve karşılıkları
+
+| İster | Karşılığı |
+|---|---|
+| Yarı yapısal ve yapısal olmayan veri | `requests.items[]`, `requests.contact`, `tasks.steps[]`; ek dosyalar GridFS'te (`db/ek_yukle.py`) |
+| En az 20 koleksiyon | 20 koleksiyon, `$jsonSchema` ile (`db/kurulum.js`) |
+| İç içe yapılar | `requests.items[]`, `requests.contact`, `tasks.steps[]`, `priority_rules.weights` |
+| Farklı veri modelleri | belge, ilişkisel tarz (`$lookup`), anahtar-değer tarzı, arama (metin indeksi), coğrafi (`2dsphere`), zaman serisi (`db/kurulum.js`, `db/ek_modeller.js`) |
+| CRUD | Vue ekranı: talep oluşturma, listeleme, eşleştirme, onay, silme |
+| Kümeleme ve fonksiyon | 4 aggregation sorgusu (`db/sorgular.js`) |
+| Kullanıcı tanımlı fonksiyon | `$function` (`db/fonksiyon.js`) |
+| Sorgu performansı | indeksler, TTL ve `explain()` karşılaştırması: 5005 belge yerine 559 belge |
+| Yetkilendirme | 6 servis rolü ve kullanıcısı (`db/kurulum.js`); reddedilme denemesi `--auth` açık ayrı bir örnekte yapıldı |
+| Ön yüz | Vue 3 (`frontend/`) |
 
