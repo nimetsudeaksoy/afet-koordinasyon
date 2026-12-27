@@ -99,6 +99,12 @@ const iptal = (id) => calistir(async () => {
   bildir('tamam', 'Atama iptal edildi, stok geri bırakıldı.')
   yukleAtamalar()
 })
+const sil = (id) => calistir(async () => {
+  if (!confirm('Bu talep silinsin mi?')) return
+  await istek(`/requests/${id}`, { method: 'DELETE' })
+  bildir('tamam', 'Talep silindi.')
+  yukleTalepler()
+})
 </script>
 
 <template>
@@ -155,7 +161,7 @@ const iptal = (id) => calistir(async () => {
               <td>{{ t.priorityScore }}</td>
               <td>{{ t.items.map((i) => i.quantity + ' ' + i.product).join(', ') }}</td>
               <td>{{ t.peopleCount }}</td>
-              <td><button v-if="t.status === 'open'" @click="esle(t._id)">Eşleştir</button></td>
+             <td><button v-if="t.status === 'open'" @click="esle(t._id)">Eşleştir</button><button v-if="t.status === 'open' || t.status === 'cancelled'" class="ikincil" @click="sil(t._id)">Sil</button></td>
             </tr>
             <tr v-if="!talepler.length"><td colspan="6" class="bos">Talep yok</td></tr>
           </tbody>

@@ -142,6 +142,7 @@ app.get("/api/requests", ilet(TALEP_URL, "/requests"));
 app.post("/api/requests", ilet(TALEP_URL, "/requests"));
 app.get("/api/requests/:id", ilet(TALEP_URL, "/requests/:id"));
 app.patch("/api/requests/:id/status", ilet(TALEP_URL, "/requests/:id/status"));
+app.delete("/api/requests/:id", ilet(TALEP_URL, "/requests/:id"));
 
 // ----------------------------------------------------------------------
 // Envanter servisi (stok uçları ileride gRPC'ye taşınacak)
