@@ -51,7 +51,7 @@ const yukleTalepler = () => calistir(async () => {
   talepler.value = await istek('/requests?' + q)
 })
 const yukleAtamalar = () => calistir(async () => { atamalar.value = await istek('/assignments?limit=50') })
-const yukleStok = () => calistir(async () => { stok.value = (await istek('/stock')).stok })
+const yukleStok = () => calistir(async () => { stok.value = (await istek('/stock')).stok.sort((a, b) => b.reservedQuantity - a.reservedQuantity) })
 const yukleDepremler = () => calistir(async () => {
   const q = new URLSearchParams({ lat: konum.lat, lon: konum.lon, limit: 20 })
   depremler.value = (await istek('/depremler?' + q)).depremler
